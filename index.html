@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Reptend Capacity Function ρ(p)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #ffffff;
+            color: #333;
+        }
+        .container {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        .theory-box {
+            background: #e8eaf6;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 6px;
+        }
+        .theory-box h3 {
+            margin-top: 0;
+            color: #667eea;
+        }
+        .formula-box {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border: 2px solid #667eea;
+            text-align: center;
+        }
+        .formula {
+            font-size: 2em;
+            font-family: 'Times New Roman', serif;
+            font-style: italic;
+            margin: 15px 0;
+            color: #667eea;
+        }
+        .insight-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 6px;
+        }
+        .insight-box h4 {
+            margin-top: 0;
+            color: #856404;
+        }
+        .controls {
+            display: flex;
+            gap: 20px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+            align-items: center;
+            background: #e8eaf6;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        label {
+            font-weight: 600;
+            color: #333;
+        }
+        input[type="number"] {
+            padding: 8px;
+            border: 2px solid #667eea;
+            border-radius: 6px;
+            width: 100px;
+            font-size: 14px;
+            background: #ffffff;
+            color: #333;
+        }
+        button {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+        button:hover {
+            transform: translateY(-2px);
+        }
+        canvas {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin: 20px 0;
+            background: white;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            margin: 20px 0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        tr:hover {
+            background: #f8f9fa;
+        }
+        .maximal {
+            background: #c8e6c9 !important;
+            font-weight: bold;
+        }
+        .high-capacity {
+            background: #fff9c4;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #667eea;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #764ba2;
+        }
+        .stat-label {
+            color: #666;
+            margin-top: 10px;
+        }
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #667eea;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📐 The Reptend Capacity Function</h1>
+        <div class="subtitle">ρ(p) = φ(p-1)/(p-1): A Base-Invariant Prime Invariant</div>
+        
+        <div class="formula-box">
+            <h3 style="color: #667eea;">Definition</h3>
+            <div class="formula">
+                ρ(p) = φ(p-1) / (p-1)
+            </div>
+            <p style="color: #666; margin-top: 15px;">
+                The <strong>reptend capacity</strong> of prime p measures the fraction of bases in which p is a full reptend prime.
+            </p>
+        </div>
+
+        <div class="theory-box">
+            <h3>Why This Function Matters</h3>
+            
+            <p><strong>Base-Invariant Property:</strong> Unlike "is p a 10-reptend?" (base-dependent), ρ(p) is an <em>intrinsic property</em> of the prime itself.</p>
+            
+            <p><strong>Connection to Primitive Roots:</strong> For prime p, there are exactly φ(p-1) primitive roots modulo p. The reptend capacity tells us what fraction of (ℤ/pℤ)* consists of primitive roots.</p>
+            
+            <p><strong>Key Properties:</strong></p>
+            <ul>
+                <li><strong>Range:</strong> 0 < ρ(p) ≤ 1/2 for all odd primes p</li>
+                <li><strong>Maximum:</strong> ρ(p) = 1/2 achieved when p-1 = 2^k (Fermat-like primes)</li>
+                <li><strong>Product formula:</strong> ρ(p) = ∏(1 - 1/q) where q are the prime divisors of p-1</li>
+                <li><strong>Multiplicative:</strong> Depends only on the prime factorization of p-1</li>
+            </ul>
+        </div>
+
+        <div class="insight-box">
+            <h4>🎯 The Fermat Prime Connection</h4>
+            <p><strong>Fermat primes:</strong> F_n = 2^(2^n) + 1</p>
+            <p>Known Fermat primes: 3, 5, 17, 257, 65537</p>
+            <p>For these primes: p-1 = 2^(2^n), so φ(p-1) = 2^(2^n - 1)</p>
+            <p style="margin-top: 10px;"><strong>Therefore: ρ(F_n) = 1/2 exactly!</strong></p>
+            <p style="color: #856404; margin-top: 15px;">
+                Fermat primes achieve the absolute maximum reptend capacity—they are reptend in exactly half of all possible bases.
+            </p>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="maxPrime">Analyze primes up to:</label>
+                <input type="number" id="maxPrime" value="200" min="10" max="1000">
+            </div>
+            <button onclick="analyze()">Compute ρ(p)</button>
+        </div>
+
+        <div class="stats-grid" id="statsGrid"></div>
+
+        <div style="background: white; padding: 20px; border-radius: 8px; margin: 20px 0;">
+            <h3 style="color: #667eea;">Distribution of ρ(p) Values</h3>
+            <canvas id="distributionChart" width="1200" height="400"></canvas>
+        </div>
+
+        <div id="tableContainer"></div>
+
+        <div class="insight-box" style="margin-top: 30px;">
+            <h4>📊 Patterns in the Function</h4>
+            <div id="patterns"></div>
+        </div>
+
+        <div class="footer">
+            <p>&copy; LeeMcCullochJames</p>
+            <p><em>Exploring intrinsic invariants of prime numbers</em></p>
+        </div>
+    </div>
+
+    <script>
+        function isPrime(n) {
+            if (n < 2) return false;
+            if (n === 2) return true;
+            if (n % 2 === 0) return false;
+            for (let i = 3; i * i <= n; i += 2) {
+                if (n % i === 0) return false;
+            }
+            return true;
+        }
+
+        function eulerPhi(n) {
+            let result = n;
+            let p = 2;
+            while (p * p <= n) {
+                if (n % p === 0) {
+                    while (n % p === 0) n /= p;
+                    result -= result / p;
+                }
+                p++;
+            }
+            if (n > 1) result -= result / n;
+            return result;
+        }
+
+        function factorize(n) {
+            const factors = [];
+            let d = 2;
+            while (d * d <= n) {
+                if (n % d === 0) {
+                    let count = 0;
+                    while (n % d === 0) {
+                        count++;
+                        n /= d;
+                    }
+                    factors.push({prime: d, power: count});
+                }
+                d++;
+            }
+            if (n > 1) {
+                factors.push({prime: n, power: 1});
+            }
+            return factors;
+        }
+
+        function isPowerOfTwo(n) {
+            return n > 0 && (n & (n - 1)) === 0;
+        }
+
+        function reptendCapacity(p) {
+            const pMinus1 = p - 1;
+            const phi = eulerPhi(pMinus1);
+            return phi / pMinus1;
+        }
+
+        function analyze() {
+            const maxPrime = parseInt(document.getElementById('maxPrime').value);
+            const results = [];
+            
+            for (let p = 3; p <= maxPrime; p++) {
+                if (!isPrime(p)) continue;
+                
+                const pMinus1 = p - 1;
+                const phi = eulerPhi(pMinus1);
+                const rho = phi / pMinus1;
+                const factors = factorize(pMinus1);
+                const isPow2 = isPowerOfTwo(pMinus1);
+                const isFermat = [3, 5, 17, 257, 65537].includes(p);
+                
+                results.push({
+                    prime: p,
+                    pMinus1: pMinus1,
+                    phi: phi,
+                    rho: rho,
+                    rhoPercent: (rho * 100).toFixed(2),
+                    factors: factors,
+                    isPow2: isPow2,
+                    isFermat: isFermat
+                });
+            }
+            
+            // Sort by rho descending
+            results.sort((a, b) => b.rho - a.rho);
+            
+            // Statistics
+            const maxRho = Math.max(...results.map(r => r.rho));
+            const minRho = Math.min(...results.map(r => r.rho));
+            const avgRho = results.reduce((sum, r) => sum + r.rho, 0) / results.length;
+            const maximalCount = results.filter(r => Math.abs(r.rho - 0.5) < 0.001).length;
+            
+            document.getElementById('statsGrid').innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-value">${(maxRho * 100).toFixed(1)}%</div>
+                    <div class="stat-label">Maximum ρ(p)<br>(Fermat primes)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${(avgRho * 100).toFixed(2)}%</div>
+                    <div class="stat-label">Average ρ(p)<br>(across all primes)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${(minRho * 100).toFixed(2)}%</div>
+                    <div class="stat-label">Minimum ρ(p)<br>(highly composite p-1)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${maximalCount}</div>
+                    <div class="stat-label">Primes achieving<br>maximum (50%)</div>
+                </div>
+            `;
+            
+            // Draw distribution chart
+            drawDistribution(results);
+            
+            // Table of top results
+            let tableHTML = `
+                <h3 style="color: #667eea;">Primes Ranked by Reptend Capacity ρ(p)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Prime p</th>
+                            <th>ρ(p)</th>
+                            <th>p-1 Structure</th>
+                            <th>φ(p-1)</th>
+                            <th>Formula ∏(1-1/q)</th>
+                            <th>Special?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            results.slice(0, 50).forEach(r => {
+                const rowClass = r.rho >= 0.5 ? 'maximal' : (r.rho >= 0.4 ? 'high-capacity' : '');
+                const factorStr = r.factors.map(f => 
+                    f.power === 1 ? `${f.prime}` : `${f.prime}^${f.power}`
+                ).join(' × ');
+                
+                const formulaParts = r.factors.map(f => `(1-1/${f.prime})`).join(' × ');
+                
+                let special = [];
+                if (r.isFermat) special.push('Fermat');
+                if (r.isPow2 && !r.isFermat) special.push('2^k-type');
+                const specialStr = special.length > 0 ? special.join(', ') : '—';
+                
+                tableHTML += `
+                    <tr class="${rowClass}">
+                        <td><strong>${r.prime}</strong></td>
+                        <td><strong>${r.rhoPercent}%</strong></td>
+                        <td>${r.pMinus1} = ${factorStr}</td>
+                        <td>${r.phi}</td>
+                        <td style="font-size: 0.9em;">${formulaParts}</td>
+                        <td style="color: #4caf50; font-weight: bold;">${specialStr}</td>
+                    </tr>
+                `;
+            });
+            
+            tableHTML += '</tbody></table>';
+            document.getElementById('tableContainer').innerHTML = tableHTML;
+            
+            // Pattern analysis
+            const pow2Primes = results.filter(r => r.isPow2);
+            const avgPow2 = pow2Primes.reduce((sum, r) => sum + r.rho, 0) / pow2Primes.length;
+            const nonPow2Primes = results.filter(r => !r.isPow2);
+            const avgNonPow2 = nonPow2Primes.reduce((sum, r) => sum + r.rho, 0) / nonPow2Primes.length;
+            
+            document.getElementById('patterns').innerHTML = `
+                <ul>
+                    <li><strong>${pow2Primes.length}</strong> primes have p-1 = 2^k, with average ρ = ${(avgPow2 * 100).toFixed(2)}%</li>
+                    <li><strong>${nonPow2Primes.length}</strong> other primes, with average ρ = ${(avgNonPow2 * 100).toFixed(2)}%</li>
+                    <li>The maximum ρ = 50% is achieved by ${maximalCount} primes (all have p-1 = 2^k)</li>
+                    <li>Primes with highly composite p-1 have lower ρ (more prime factors → smaller product)</li>
+                    <li><strong>Key insight:</strong> ρ(p) = ∏(1 - 1/q) decreases as more distinct primes q divide p-1</li>
+                </ul>
+            `;
+        }
+
+        function drawDistribution(results) {
+            const canvas = document.getElementById('distributionChart');
+            const ctx = canvas.getContext('2d');
+            const width = canvas.width;
+            const height = canvas.height;
+            
+            ctx.clearRect(0, 0, width, height);
+            
+            const margin = 60;
+            const chartWidth = width - 2 * margin;
+            const chartHeight = height - 2 * margin;
+            
+            // Draw axes
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(margin, margin);
+            ctx.lineTo(margin, height - margin);
+            ctx.lineTo(width - margin, height - margin);
+            ctx.stroke();
+            
+            // Labels
+            ctx.fillStyle = '#333';
+            ctx.font = '14px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('Prime p', width / 2, height - 20);
+            
+            ctx.save();
+            ctx.translate(20, height / 2);
+            ctx.rotate(-Math.PI / 2);
+            ctx.fillText('ρ(p) = φ(p-1)/(p-1)', 0, 0);
+            ctx.restore();
+            
+            // Draw 50% line
+            const y50 = margin + chartHeight * (1 - 0.5);
+            ctx.strokeStyle = '#4caf50';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([5, 5]);
+            ctx.beginPath();
+            ctx.moveTo(margin, y50);
+            ctx.lineTo(width - margin, y50);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            
+            ctx.fillStyle = '#4caf50';
+            ctx.font = '12px Arial';
+            ctx.textAlign = 'right';
+            ctx.fillText('50% (maximum)', margin - 10, y50 + 4);
+            
+            // Plot points
+            const maxPrime = Math.max(...results.map(r => r.prime));
+            
+            results.forEach(r => {
+                const x = margin + (r.prime / maxPrime) * chartWidth;
+                const y = margin + chartHeight * (1 - r.rho);
+                
+                ctx.fillStyle = r.isPow2 ? '#4caf50' : '#667eea';
+                ctx.beginPath();
+                ctx.arc(x, y, r.isFermat ? 6 : 3, 0, 2 * Math.PI);
+                ctx.fill();
+                
+                // Label Fermat primes
+                if (r.isFermat) {
+                    ctx.fillStyle = '#2e7d32';
+                    ctx.font = 'bold 11px Arial';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(r.prime, x, y - 10);
+                }
+            });
+            
+            // Y-axis ticks
+            ctx.fillStyle = '#666';
+            ctx.font = '11px Arial';
+            ctx.textAlign = 'right';
+            for (let i = 0; i <= 10; i++) {
+                const ratio = i / 10;
+                const y = margin + chartHeight * (1 - ratio);
+                ctx.fillText(`${(ratio * 100).toFixed(0)}%`, margin - 10, y + 4);
+                
+                ctx.strokeStyle = '#ddd';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(margin, y);
+                ctx.lineTo(width - margin, y);
+                ctx.stroke();
+            }
+        }
+
+        // Initial analysis
+        analyze();
+    </script>
+</body>
+</html>
+
